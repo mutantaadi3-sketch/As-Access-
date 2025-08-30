@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insapp | Made in India</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:linear-gradient(135deg,#fdfbfb,#ebedee);color:#333;min-height:100vh;}
+
+    /* ===== COMMON ===== */
+    .btn{
+      display:inline-block;padding:12px 28px;margin:10px 8px;
+      background:linear-gradient(135deg,#0077ff,#00c6ff);color:#fff;
+      font-weight:600;border-radius:30px;text-decoration:none;
+      box-shadow:0 4px 12px rgba(0,118,255,0.3);transition:0.3s;
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,118,255,0.4);}
+    .hidden{display:none;}
+
+    /* ===== LANDING PAGE ===== */
+    #landing{text-align:center;}
+    header{
+      padding:60px 20px 40px;
+      background:linear-gradient(135deg,#e0f7fa,#e8f5e9);
+      border-bottom-left-radius:50% 10%;border-bottom-right-radius:50% 10%;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+    header h1{
+      font-size:3rem;margin:0;
+      background:linear-gradient(90deg,#0077ff,#00c6ff);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      font-weight:700;
+    }
+    header p{font-size:1.2rem;margin:10px 0 20px;color:#444;}
+
+    section{padding:60px 20px;}
+    h2{font-size:2rem;margin-bottom:30px;color:#0077ff;}
+    .features{display:grid;grid-template-columns:1fr;gap:25px;max-width:1000px;margin:auto;}
+    .card{
+      background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);
+      padding:25px;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,0.08);transition:0.3s;
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:0 6px 28px rgba(0,0,0,0.12);}
+    .card h3{margin-bottom:12px;color:#0077ff;}
+    .card p{color:#555;font-size:0.95rem;}
+    footer{
+      padding:20px;background:linear-gradient(135deg,#e0f7fa,#e8f5e9);
+      font-size:0.9rem;color:#333;border-top-left-radius:40% 8%;
+      border-top-right-radius:40% 8%;margin-top:30px;text-align:center;
+    }
+    @media(min-width:700px){.features{grid-template-columns:repeat(2,1fr);}}
+
+    /* ===== CHAT APP ===== */
+    #chat-app{display:none;flex-direction:column;height:100vh;}
+
+    /* Chat List */
+    #chat-list{flex:1;overflow-y:auto;padding:10px;}
+    .search-bar{margin:10px auto;width:90%;padding:10px;border-radius:25px;border:1px solid #ccc;}
+    .chat-item{
+      display:flex;align-items:center;padding:15px;
+      background:rgba(255,255,255,0.8);backdrop-filter:blur(10px);
+      margin:10px;border-radius:15px;cursor:pointer;
+      box-shadow:0 3px 10px rgba(0,0,0,0.05);transition:0.3s;
+    }
+    .chat-item:hover{transform:translateY(-3px);}
+    .chat-avatar{
+      width:50px;height:50px;border-radius:50%;
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-size:1.2rem;margin-right:15px;
+    }
+    .chat-info{flex:1;text-align:left;}
+    .chat-name{font-weight:600;color:#0077ff;}
+    .chat-msg{font-size:0.9rem;color:#555;}
+
+    /* Chat Window */
+    .chat-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px;background:linear-gradient(90deg,#00c6ff,#0077ff);color:#fff;
+    }
+    .back-btn{cursor:pointer;font-size:1.2rem;}
+    .chat-body{flex:1;padding:15px;overflow-y:auto;background:linear-gradient(135deg,#fdfbfb,#ebedee);}
+    .msg{max-width:70%;margin:8px 0;padding:10px 15px;border-radius:18px;font-size:0.9rem;
+      background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);animation:fadeIn 0.4s ease;}
+    .msg.sent{margin-left:auto;background:linear-gradient(135deg,#0077ff,#00c6ff);color:#fff;border-bottom-right-radius:5px;}
+    .msg.recv{margin-right:auto;border-bottom-left-radius:5px;}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+    .chat-input{display:flex;align-items:center;padding:12px;background:#fff;}
+    .chat-input input{flex:1;padding:10px 15px;border:none;border-radius:25px;background:#f1f1f1;margin-right:10px;}
+    .send-btn{background:linear-gradient(135deg,#0077ff,#00c6ff);border:none;color:#fff;
+      border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;transition:0.2s;font-size:1rem;font-weight:bold;}
+    .send-btn:hover{transform:scale(1.1);}
+
+    /* Dark mode */
+    body.dark{background:#121212;color:#eee;}
+    body.dark header,body.dark footer{background:#1e1e1e;color:#eee;}
+    body.dark .card{background:rgba(30,30,30,0.8);}
+    body.dark .chat-body{background:#1b1b1b;}
+    body.dark .msg.recv{background:#2a2a2a;color:#eee;}
+  </style>
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <div id="landing">
+    <header>
+      <h1>Insapp</h1>
+      <p>Fast. Secure. Connected.<br>Proudly <b>Made in India</b>.</p>
+      <a href="#features" class="btn">Learn More</a>
+      <a href="javascript:void(0)" onclick="openApp()" class="btn">Open App</a>
+    </header>
+
+    <section id="features">
+      <h2>Why Choose Insapp?</h2>
+      <div class="features">
+        <div class="card"><h3>Instant Messaging</h3><p>Lightning-fast chat with smooth design.</p></div>
+        <div class="card"><h3>Privacy First</h3><p>Your data stays secure with end-to-end encryption.</p></div>
+        <div class="card"><h3>Made in India</h3><p>Built with pride, for a digital India.</p></div>
+        <div class="card"><h3>Dark Mode</h3><p>Switch between light & dark themes instantly.</p></div>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>Get Insapp</h2>
+      <p>Coming soon to Android & iOS.<br> Be the first to try it!</p>
+      <a href="#" class="btn">Join Waitlist</a>
+    </section>
+
+    <footer>
+      <p>© 2025 Insapp | Made in India</p>
+    </footer>
+  </div>
+
+  <!-- Chat App -->
+  <div id="chat-app">
+    <div class="chat-header">
+      <span class="back-btn" onclick="closeApp()">⬅ Home</span>
+      <span id="chat-title">Chats</span>
+      <span style="cursor:pointer;" onclick="toggleDark()">🌙</span>
+    </div>
+
+    <!-- Chat List -->
+    <div id="chat-list">
+      <input class="search-bar" type="text" id="search" placeholder="Search..." onkeyup="searchChat()">
+      <div class="chat-item" onclick="openChat('Aaditya')">
+        <div class="chat-avatar">A</div>
+        <div class="chat-info"><div class="chat-name">Aaditya</div><div class="chat-msg">Hey! Testing Insapp 🚀</div></div>
+      </div>
+      <div class="chat-item" onclick="openChat('Riya')">
+        <div class="chat-avatar">R</div>
+        <div class="chat-info"><div class="chat-name">Riya</div><div class="chat-msg">Excited for tomorrow 🎉</div></div>
+      </div>
+      <div class="chat-item" onclick="openChat('Dev')">
+        <div class="chat-avatar">D</div>
+        <div class="chat-info"><div class="chat-name">Dev</div><div class="chat-msg">Working on project 💻</div></div>
+      </div>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chat-window" class="hidden">
+      <div class="chat-body" id="chat-body"></div>
+      <div class="chat-input">
+        <input type="text" id="msg-input" placeholder="Type a message...">
+        <button class="send-btn" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chats={
+      "Aaditya":[{from:"recv",text:"Hey! Testing Insapp 🚀"},{from:"sent",text:"Wow! Looks amazing 😍"},{from:"recv",text:"Proudly Made in India 🇮🇳"}],
+      "Riya":[{from:"recv",text:"Excited for tomorrow 🎉"},{from:"sent",text:"Same here! Can’t wait."}],
+      "Dev":[{from:"recv",text:"Working on project 💻"},{from:"sent",text:"Nice! Almost done too."}]
+    };
+    let currentChat="";
+
+    function openApp(){document.getElementById("landing").style.display="none";document.getElementById("chat-app").style.display="flex";}
+    function closeApp(){document.getElementById("landing").style.display="block";document.getElementById("chat-app").style.display="none";document.getElementById("chat-window").classList.add("hidden");document.getElementById("chat-list").style.display="block";}
+
+    function openChat(name){
+      document.getElementById("chat-list").style.display="none";
+      document.getElementById("chat-window").classList.remove("hidden");
+      document.getElementById("chat-title").innerText=name;
+      currentChat=name;loadMessages(name);
+    }
+    function loadMessages(name){
+      const chatBody=document.getElementById("chat-body");chatBody.innerHTML="";
+      chats[name].forEach(m=>{const div=document.createElement("div");div.className="msg "+m.from;div.innerText=m.text;chatBody.appendChild(div);});
+      chatBody.scrollTop=chatBody.scrollHeight;
+    }
+    function sendMsg(){
+      const input=document.getElementById("msg-input");const text=input.value.trim();if(!text)return;
+      const chatBody=document.getElementById("chat-body");const div=document.createElement("div");
+      div.className="msg sent";div.innerText=text;chatBody.appendChild(div);input.value="";
+      chatBody.scrollTop=chatBody.scrollHeight;chats[currentChat].push({from:"sent",text});
+    }
+    function searchChat(){
+      const term=document.getElementById("search").value.toLowerCase();
+      document.querySelectorAll(".chat-item").forEach(item=>{
+        const name=item.querySelector(".chat-name").innerText.toLowerCase();
+        item.style.display=name.includes(term)?"flex":"none";
+      });
+    }
+    function toggleDark(){document.body.classList.toggle("dark");}
+  </script>
+</body>
+</html>
